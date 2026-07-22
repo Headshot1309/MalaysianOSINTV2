@@ -7,8 +7,8 @@
 #include "../include/memory.h"
 #include "../include/ecourt.h"
 
-#define BASE_URL "https://efs.kehakiman.gov.my"
-#define SEARCH_ENDPOINT "/EJudgmentWeb/Search"
+#define BASE_URL "https://ejudgment.kehakiman.gov.my"
+#define SEARCH_ENDPOINT "/EJudgmentWeb/eJudgmentService.asmx/GetEJudgmentPortalSearchList"
 
 /**
  * CURL写回调函数，用于接收HTTP响应数据并存储到动态分配的内存中
