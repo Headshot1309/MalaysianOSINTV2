@@ -41,6 +41,7 @@
 #include "./include/memory.h"
 #include "./include/ecourt.h"
 #include "./include/bnm.h"
+#include <time.h>
 
 #define PORT 8080
 
@@ -294,7 +295,7 @@ static enum MHD_Result handle_request(
                  q, q);
 
         struct semak_mule_response resp;
-        int ok = pdrm_semak_mule("https://semakmule.rmp.gov.my/api/mule/get_search_data.php", payload, &resp);
+        int ok = pdrm_semak_mule("https://semakmule.rmp.gov.my/api/mule/get_search_data", payload, &resp);
 
         if (ok != 0) {
             free(q);
@@ -491,7 +492,7 @@ static enum MHD_Result handle_request(
                 comp, comp);
 
         struct semak_mule_response resp;
-        int sm_ok = pdrm_semak_mule("https://semakmule.rmp.gov.my/api/mule/get_search_data.php", payload, &resp);
+        int sm_ok = pdrm_semak_mule("https://semakmule.rmp.gov.my/api/mule/get_search_data", payload, &resp);
 
         if (sm_ok != 0) {
             // 这不应该触碰到

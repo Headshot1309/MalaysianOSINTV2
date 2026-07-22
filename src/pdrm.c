@@ -111,6 +111,9 @@ int pdrm_semak_mule(const char *url, const char *json_payload, struct semak_mule
     headers = curl_slist_append(headers, "Cookie: ");
 
     curl_easy_setopt(curl, CURLOPT_URL, url);
+    curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
+    curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 0L);
+    curl_easy_setopt(curl, CURLOPT_SSL_VERIFYHOST, 0L);
     curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
     curl_easy_setopt(curl, CURLOPT_POSTFIELDS, json_payload);
 
@@ -118,6 +121,17 @@ int pdrm_semak_mule(const char *url, const char *json_payload, struct semak_mule
     curl_easy_setopt(curl, CURLOPT_WRITEDATA, (void *)resp);
 
     res = curl_easy_perform(curl);
+
+    if (res != CURLE_OK) {
+        fprintf(stderr, "CURL ERROR: %s\n", curl_easy_strerror(res));
+    }
+
+    long http = 0;
+    curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &http);
+    fprintf(stderr, "HTTP: %ld\n", http);
+
+    if (resp->data)
+        fprintf(stderr, "BODY:\n%s\n", resp->data);
 
     curl_slist_free_all(headers);
     curl_easy_cleanup(curl);
